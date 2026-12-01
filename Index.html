@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANPAS Sicilia | Nucleo di Formazione</title>
+<style>
+:root {
+ --blue:#153c65;
+ --blue2:#245b88;
+ --red:#d52b3b;
+ --teal:#168b91;
+ --bg:#f3f6fa;
+ --white:#fff;
+ --text:#26394d;
+ --muted:#718096;
+ --border:#e2e9f0;
+ --shadow:0 8px 25px rgba(20,50,80,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--blue);color:white;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 7px 23px;border-bottom:1px solid #ffffff30}
+.logo{width:45px;height:45px;border-radius:13px;background:white;color:var(--red);display:grid;place-items:center;font-weight:bold;font-size:22px}
+.brand strong{display:block;font-size:15px;letter-spacing:.5px}
+.brand small{color:#c6d7e7;font-size:11px}
+.nav-title{font-size:10px;letter-spacing:1.5px;color:#a9bfd3;margin:25px 10px 8px;text-transform:uppercase}
+nav{display:grid;gap:5px}
+.nav-btn{border:0;background:transparent;color:#dce7f1;padding:12px 11px;text-align:left;border-radius:9px;display:flex;gap:12px;align-items:center;font-size:14px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff20;color:white}
+.nav-btn.active{border-left:3px solid var(--red)}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;font-size:11px;color:#b9ccdc;padding:15px 8px}
+.main{flex:1;min-width:0}
+.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 35px;gap:15px}
+.topbar h2{font-size:18px;color:var(--blue);margin:3px 0}
+.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:10px}
+.role-select{padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:white;color:var(--blue)}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9f1f8;color:var(--blue);font-weight:bold}
+.mobile-menu{display:none}
+.content{padding:30px 35px;max-width:1450px;margin:auto}
+.welcome{background:linear-gradient(115deg,#153c65,#287093);color:white;padding:29px 30px;border-radius:18px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.welcome:after{content:"";position:absolute;width:220px;height:220px;border:35px solid #ffffff15;border-radius:50%;right:-60px;top:-110px}
+.welcome .tag{font-size:10px;letter-spacing:1px;background:#ffffff20;padding:6px 10px;border-radius:30px}
+.welcome h1{font-size:29px;margin:17px 0 6px}
+.welcome p{color:#dce9f3;margin:0;max-width:650px}
+h1.page-title{font-size:25px;color:var(--blue);margin:0 0 5px}
+.intro{color:var(--muted);margin:0 0 22px;font-size:14px}
+.section-head{margin:27px 0 14px}
+.section-head h2{font-size:19px;color:var(--blue);margin:0}
+.section-head p{font-size:13px;color:var(--muted);margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat,.panel{background:white;border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);padding:19px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-icon{float:right;width:35px;height:35px;background:#edf3f8;color:var(--blue);border-radius:10px;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;font-size:27px;color:var(--blue);margin-top:14px}
+.stat small{color:var(--muted);font-size:11px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:16px}
+.panel h3{font-size:16px;color:var(--blue);margin:0 0 5px}
+.panel .sub{font-size:12px;color:var(--muted);margin:0 0 15px}
+.course{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--border);border-radius:11px;margin-top:9px}
+.course-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#edf3f8;font-size:20px}
+.course-info{flex:1}
+.course-info strong{display:block;color:var(--blue);font-size:14px}
+.course-info small{color:var(--muted);font-size:11px}
+.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:white;font-weight:bold;font-size:13px}
+.btn:hover{filter:brightness(1.1)}
+.btn.red{background:var(--red)}
+.btn.teal{background:var(--teal)}
+.btn.light{background:#edf3f8;color:var(--blue)}
+.btn.outline{background:white;color:var(--blue);border:1px solid var(--border)}
+.btn.small{padding:7px 10px;font-size:11px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.notice{background:#fff7e5;border:1px solid #f1e2b9;color:#805d15;padding:12px;border-radius:10px;font-size:12px;margin:14px 0}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:12px;font-weight:bold;color:#52677c}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:white;color:var(--text)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border)}
+th{font-size:10px;color:var(--muted);text-transform:uppercase;background:#f7f9fb}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#edf3f8;color:var(--blue)}
+.pill.ok{background:#e5f5ed;color:#18734e}
+.pill.pending{background:#fff3d8;color:#926000}
+.question{border:1px solid var(--border);border-radius:12px;padding:16px;margin:12px 0;background:white}
+.question h4{margin:0 0 12px;color:var(--blue);font-size:15px}
+.option{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:8px;padding:10px;margin:7px 0;cursor:pointer;font-size:13px}
+.option:hover{background:#f6f9fc}
+.option input{accent-color:var(--teal)}
+.progress{height:8px;background:#e8eef3;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{height:100%;display:block;background:var(--teal)}
+.empty{padding:22px;text-align:center;border:1px dashed #d7e1ea;border-radius:10px;color:var(--muted);font-size:13px}
+.good{color:#18734e;font-weight:bold}
+.bad{color:#b32636;font-weight:bold}
+.hidden{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.sidebar{width:220px}}
+@media(max-width:700px){
+ .layout{display:block}
+ .sidebar{position:fixed;z-index:10;top:0;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
+ .sidebar.open{transform:translateX(0)}
+ .topbar{height:65px;padding:0 13px}
+ .mobile-menu{display:block;border:0;background:#edf3f8;color:var(--blue);padding:8px 10px;border-radius:8px}
+ .topbar h2{font-size:15px}
+ .role-select{max-width:145px;font-size:11px;padding:8px}
+ .content{padding:18px 13px}
+ .welcome{padding:22px}
+ .welcome h1{font-size:23px}
+ .grid{gap:9px}
+ .stat{padding:13px}
+ .stat strong{font-size:22px}
+ .two-col{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .table-wrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="logo">A</div>
+  <div><strong>ANPAS SICILIA</strong><small>Nucleo di Formazione</small></div>
+ </div>
+ <div class="nav-title">Menu principale</div>
+ <nav id="navigation"></nav>
+ <div class="side-bottom">Piattaforma formativa<br>Versione dimostrativa Beta 0.4</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+   <div><div class="eyebrow">Nucleo di Formazione</div><h2 id="heading">Dashboard</h2></div>
+  </div>
+  <div class="top-actions">
+   <select class="role-select" id="role" onchange="changeRole(this.value)">
+    <option value="discente">Discente</option>
+    <option value="istruttore">Istruttore</option>
+    <option value="referente">Referente associativo</option>
+    <option value="coordinatore">Coordinatore regionale</option>
+   </select>
+   <div class="avatar" id="avatar">D</div>
+  </div>
+ </header>
+ <div class="content" id="content"></div>
+</main>
+</div>
+<script>
+const KEY="anpas_sicilia_beta04";
+const initial={
+ role:"discente",
+ users:[
+  {id:1,name:"Mario Demo",email:"mario.demo@example.test",association:"Associazione Demo",role:"discente",status:"attivo"},
+  {id:2,name:"Laura Istruttrice",email:"laura.demo@example.test",association:"Associazione Demo",role:"istruttore",status:"attivo"},
+  {id:3,name:"Paolo In Attesa",email:"paolo.demo@example.test",association:"Associazione Demo",role:"discente",status:"in attesa"}
+ ],
+ questions:[
+  {topic:"BLS",q:"Qual è la prima azione da compiere quando si valuta una scena?",opts:["Verificare la sicurezza della scena","Iniziare subito le compressioni","Somministrare acqua","Spostare sempre la persona"],correct:0,explain:"La sicurezza della scena viene prima del contatto con la persona."},
+  {topic:"BLS",q:"In una persona incosciente che non respira normalmente, cosa occorre fare?",opts:["Attendere alcuni minuti","Attivare i soccorsi e iniziare la RCP secondo formazione","Dare da bere","Metterla seduta"],correct:1,explain:"Attivare il sistema di emergenza e iniziare la RCP secondo formazione e procedure."},
+  {topic:"Trauma",q:"In caso di sospetto trauma, quale comportamento è prudente?",opts:["Mobilizzare rapidamente sempre","Evitare movimenti non necessari e seguire le procedure","Far camminare la persona","Rimuovere ogni presidio"],correct:1,explain:"Limitare i movimenti non necessari e attenersi alle procedure apprese."},
+  {topic:"Igiene",q:"Quando è indicata l'igiene delle mani?",opts:["Solo a fine turno","Prima e dopo il contatto assistenziale, secondo indicazioni","Solo se le mani sono visibilmente sporche","Mai con i guanti"],correct:1,explain:"L'igiene delle mani è fondamentale anche quando si utilizzano i guanti."},
+  {topic:"Relazione",q:"Quale comportamento favorisce una comunicazione efficace?",opts:["Usare frasi complesse","Ascoltare e usare un linguaggio chiaro","Interrompere spesso","Evitare il contatto comunicativo"],correct:1,explain:"Ascolto attivo e linguaggio comprensibile favoriscono la relazione."},
+  {topic:"Volontario",q:"Il volontario deve operare:",opts:["Oltre le proprie competenze","In autonomia clinica senza limiti","Nel rispetto di formazione, ruolo e procedure","Senza coordinarsi con l'equipaggio"],correct:2,explain:"Il volontario opera nel perimetro del proprio ruolo, formazione e procedure."}
+ ],
+ exams:[],blsd:[]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(initial))}
+catch(e){data=JSON.parse(JSON.stringify(initial))}
+if(!data.users)data.users=initial.users;
+if(!data.questions)data.questions=initial.questions;
+if(!data.exams)data.exams=[];
+if(!data.blsd)data.blsd=[];
+let page="dashboard",test=null;
+
+const menus={
+ discente:[
+  ["dashboard","⌂","Dashboard"],
+  ["exam","▤","Simulazione esame"],
+  ["blsd","♡","Prova pratica BLSD"],
+  ["myresults","▥","I miei risultati"]
+ ],
+ istruttore:[
+  ["dashboard","⌂","Dashboard"],
+  ["exam","▤","Simulazione esame"],
+  ["blsd","♡","Prova pratica BLSD"],
+  ["bank","▦","Banca domande"],
+  ["results","▥","Valutazioni"]
+ ],
+ referente:[
+  ["dashboard","⌂","Dashboard"],
+  ["users","♙","Gestione iscrizioni"]
+ ],
+ coordinatore:[
+  ["dashboard","⌂","Dashboard"],
+  ["users","♙","Gestione utenti"],
+  ["bank","▦","Banca domande"],
+  ["results","▥","Risultati"],
+  ["settings","⚙️","Impostazioni"]
+ ]
+};
+const titles={
+ dashboard:"Dashboard",exam:"Simulazione esame",blsd:"Prova pratica BLSD",
+ myresults:"I miei risultati",users:"Gestione utenti",bank:"Banca domande",
+ results:"Valutazioni e risultati",settings:"Impostazioni"
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function currentRole(){return data.role||"discente"}
+function permitted(p){return menus[currentRole()].some(x=>x[0]===p)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function changeRole(r){data.role=r;save();page="dashboard";test=null;render()}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function go(p){if(!permitted(p))return;page=p;render();document.getElementById("sidebar").classList.remove("open")}
+function render(){
+ if(!permitted(page))page="dashboard";
+ document.getElementById("role").value=currentRole();
+ document.getElementById("heading").textContent=titles[page];
+ document.getElementById("avatar").textContent={discente:"D",istruttore:"I",referente:"R",coordinatore:"C"}[currentRole()];
+ document.getElementById("navigation").innerHTML=menus[currentRole()].map(x=><button class="nav-btn ${page===x[0]?"active":""}" onclick="go('${x[0]}')"><span class="nav-icon">${x[1]}</span>${x[2]}</button>).join("");
+ const views={dashboard:dashboard,exam:examPage,blsd:blsdPage,myresults:myResults,users:usersPage,bank:bankPage,results:resultsPage,settings:settingsPage};
+ document.getElementById("content").innerHTML=views[page]();
+}
+function stat(icon,label,value,note){return <div class="stat"><span class="stat-icon">${icon}</span><div class="stat-label">${label}</div><strong>${value}</strong><small>${note}</small></div>}
+function dashboard(){
+ const r=currentRole(),learner=r==="discente";
+ const quick=learner?
+ [["▤","Simulazione d'esame","Esercitati con domande casuali","exam"],["♡","Prova pratica BLSD","Scheda di esercitazione","blsd"],["▥","I miei risultati","Consulta il tuo storico","myresults"]]:
+ menus[r].filter(x=>x[0]!=="dashboard").map(x=>[x[1],x[2],"Apri questa sezione",x[0]]);
+ return `<div class="welcome"><span class="tag">AREA ${r.toUpperCase()}</span><h1>${learner?"Benvenuto nella tua area formativa":"Benvenuto nel Nucleo di Formazione"}</h1><p>${learner?"Qui puoi seguire il tuo percorso, esercitarti e consultare i tuoi risultati.":"Gestisci le attività formative disponibili per il tuo ruolo."}</p></div>
+ <div class="section-head"><h2>${learner?"Il tuo percorso":"Panoramica"}</h2><p>${learner?"La tua formazione, in un unico spazio.":"Riepilogo dell'ambiente dimostrativo."}</p></div>
+ <div class="grid">${learner?
+ stat("▤","Simulazioni svolte",data.exams.filter(x=>x.user==="Mario Demo").length,"Nel tuo profilo demo")+
+ stat("◎","Domande disponibili",data.questions.length,"Quesiti dimostrativi")+
+ stat("♡","Prova pratica","Disponibile","Esercitazione BLSD")+
+ stat("▥","Risultati","Personali","Consulta il tuo storico"):
+ stat("♙","Utenti registrati",data.users.length,"Profili dimostrativi")+
+ stat("▤","Domande in banca",data.questions.length,"Quesiti presenti")+
+ stat("⌛","Richieste in attesa",data.users.filter(x=>x.status==="in attesa").length,"Da esaminare")+
+ stat("▥","Verifiche svolte",data.exams.length,"Storico demo")}</div>
+ <div class="two-col"><div class="panel"><h3>${learner?"Le tue attività":"Accesso rapido"}</h3><p class="sub">Seleziona una sezione per continuare.</p>${quick.map(x=><div class="course"><div class="course-icon">${x[0]}</div><div class="course-info"><strong>${x[1]}</strong><small>${x[2]}</small></div><button class="btn light small" onclick="go('${x[3]}')">Apri</button></div>).join("")}</div>
+ <div class="panel"><h3>Informazioni</h3><p class="sub">Ambiente dimostrativo Beta 0.4</p><p style="font-size:13px;color:var(--muted)">I contenuti e le valutazioni sono esempi da verificare prima di qualsiasi utilizzo formativo ufficiale.</p><div class="notice">I ruoli sono simulati nel browser. Non sono ancora presenti autenticazione reale, database condiviso o autorizzazioni sicure lato server.</div></div></div>`;
+}
+function examPage(){
+ if(!test)return <h1 class="page-title">Simulazione d'esame</h1><p class="intro">Allenati con domande casuali presenti nella banca dimostrativa.</p><div class="panel"><h3>Pronto per iniziare?</h3><p class="sub">La simulazione propone fino a 5 quesiti. Alla fine potrai rivedere le risposte.</p><button class="btn teal" onclick="startTest()">Inizia simulazione</button></div>;
+ if(test.done)return <h1 class="page-title">Esito della simulazione</h1><p class="intro">Ecco il riepilogo della prova.</p><div class="panel"><h3>${test.score} risposte corrette su ${test.items.length}</h3><div class="progress"><span style="width:${test.score/test.items.length*100}%"></span></div>${test.items.map((q,i)=><div class="question"><h4>${i+1}. ${esc(q.q)}</h4><p class="${test.answers[i]===q.correct?"good":"bad"}">${test.answers[i]===q.correct?"Risposta corretta":"Risposta da rivedere"} · ${esc(q.opts[q.correct])}</p><small>${esc(q.explain)}</small></div>).join("")}<button class="btn teal" onclick="test=null;render()">Nuova simulazione</button></div>;
+ return <h1 class="page-title">Simulazione d'esame</h1><p class="intro">Seleziona una risposta per ogni domanda.</p><div class="panel"><h3>${test.items.length} domande</h3><div class="progress"><span style="width:100%"></span></div>${test.items.map((q,i)=><div class="question"><h4>${i+1}. ${esc(q.q)}</h4>${q.opts.map((o,j)=><label class="option"><input type="radio" name="q${i}" ${test.answers[i]===j?"checked":""} onchange="test.answers[${i}]=${j}"><span>${esc(o)}</span></label>).join("")}</div>).join("")}<div class="actions"><button class="btn teal" onclick="finishTest()">Concludi e correggi</button><button class="btn light" onclick="test=null;render()">Annulla</button></div></div>;
+}
+function startTest(){test={items:[...data.questions].sort(()=>Math.random()-.5).slice(0,Math.min(5,data.questions.length)),answers:{},done:false};render()}
+function finishTest(){
+ test.score=test.items.reduce((s,q,i)=>s+(test.answers[i]===q.correct?1:0),0);test.done=true;
+ data.exams.push({date:new Date().toLocaleString("it-IT"),user:"Mario Demo",score:test.score,total:test.items.length,errors:test.items.filter((q,i)=>test.answers[i]!==q.correct).map(q=>q.topic)});
+ save();render();
+}
+function blsdPage(){
+ let criteria=["Valuta la sicurezza della scena","Verifica coscienza e respiro secondo formazione","Attiva tempestivamente il sistema di emergenza","Avvia le manovre RCP secondo protocollo","Utilizza il DAE secondo indicazioni e procedure"];
+ return <h1 class="page-title">Prova pratica BLSD</h1><p class="intro">Scheda dimostrativa per esercitazione e feedback formativo.</p><div class="notice">Checklist illustrativa: criteri, punteggi e soglie devono essere validati dal responsabile didattico e allineati al programma ufficiale.</div><div class="panel"><h3>Checklist di osservazione</h3><p class="sub">Attribuisci un punteggio da 0 a 20 per criterio.</p><form onsubmit="saveBlsd(event)">${criteria.map((x,i)=><div class="field"><label>${i+1}. ${x}</label><select name="p${i}"><option value="0">0 – Non eseguito</option><option value="5">5 – Da migliorare</option><option value="10">10 – Parziale</option><option value="15">15 – Adeguato</option><option value="20">20 – Completo</option></select></div>).join("")}<div class="field"><label>Note</label><textarea name="notes" rows="3" placeholder="Osservazioni e indicazioni di miglioramento"></textarea></div><button class="btn teal">Salva valutazione demo</button></form></div>;
+}
+function saveBlsd(e){
+ e.preventDefault();let f=new FormData(e.target),scores=[0,1,2,3,4].map(i=>Number(f.get("p"+i)));
+ data.blsd.push({date:new Date().toLocaleString("it-IT"),user:"Mario Demo",scores,total:scores.reduce((a,b)=>a+b,0),notes:f.get("notes")});
+ save();alert("Valutazione dimostrativa salvata.");render();
+}
+function myResults(){
+ let exams=data.exams.filter(x=>x.user==="Mario Demo"),blsd=data.blsd.filter(x=>x.user==="Mario Demo");
+ return <h1 class="page-title">I miei risultati</h1><p class="intro">Storico personale delle attività svolte.</p><div class="panel"><h3>Simulazioni d'esame</h3>${exams.length?<div class="table-wrap"><table><tr><th>Data</th><th>Punteggio</th><th>Argomenti da ripassare</th></tr>${exams.map(x=><tr><td>${x.date}</td><td>${x.score}/${x.total}</td><td>${esc((x.errors||[]).join(", ")||"Nessun errore")}</td></tr>).join("")}</table></div>:'<div class="empty">Non hai ancora svolto simulazioni.</div>'}</div><div class="panel" style="margin-top:14px"><h3>Prove pratiche BLSD</h3>${blsd.length?blsd.map(x=><p>${x.date} · Punteggio ${x.total}/100</p>).join(""):'<div class="empty">Non sono presenti valutazioni pratiche.</div>'}</div>;
+}
+function usersPage(){
+ let ref=currentRole()==="referente";
+ let list=data.users.filter(u=>!ref||u.role==="discente");
+ return <h1 class="page-title">${ref?"Gestione iscrizioni":"Gestione utenti"}</h1><p class="intro">${ref?"Esamina le richieste di iscrizione dei discenti.":"Panoramica degli utenti e dei ruoli."}</p><div class="panel"><div class="table-wrap"><table><tr><th>Utente</th><th>Associazione</th><th>Ruolo</th><th>Stato</th><th>Azioni</th></tr>${list.map(u=><tr><td><strong>${esc(u.name)}</strong><br><small>${esc(u.email)}</small></td><td>${esc(u.association)}</td><td>${esc(u.role)}</td><td><span class="pill ${u.status==="attivo"?"ok":"pending"}">${esc(u.status)}</span></td><td>${u.status==="in attesa"?<button class="btn teal small" onclick="approve(${u.id},true)">Approva</button> <button class="btn outline small" onclick="approve(${u.id},false)">Rifiuta</button>:""}${currentRole()==="coordinatore"&&u.role!=="istruttore"?` <button class="btn light small" onclick="promote(${u.id})">Nomina istruttore</button>:""}</td></tr>).join("")}</table></div></div>`;
+}
+function approve(id,yes){let u=data.users.find(x=>x.id===id);if(u){u.status=yes?"attivo":"rifiutato";save();render()}}
+function promote(id){let u=data.users.find(x=>x.id===id);if(u){u.role="istruttore";u.status="attivo";save();render()}}
+function bankPage(){
+ return <h1 class="page-title">Banca domande</h1><p class="intro">Gestione dei quesiti dimostrativi. I contenuti ufficiali richiedono revisione didattica.</p><div class="panel"><h3>Aggiungi un quesito</h3><form onsubmit="addQuestion(event)"><div class="form-grid"><div class="field full"><label>Testo della domanda</label><input name="q" required></div>${[0,1,2,3].map(i=><div class="field"><label>Risposta ${i+1}</label><input name="o${i}" required></div>).join("")}<div class="field"><label>Risposta corretta</label><select name="correct"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div><div class="field"><label>Argomento</label><input name="topic" value="Generale"></div><div class="field full"><label>Spiegazione</label><input name="explain"></div></div><button class="btn teal">Aggiungi domanda</button></form></div><div class="panel" style="margin-top:14px"><h3>Quesiti presenti (${data.questions.length})</h3>${data.questions.map((q,i)=><div class="question"><h4>${i+1}. ${esc(q.q)}</h4><small>${esc(q.topic)}</small></div>).join("")}</div>;
+}
+function addQuestion(e){
+ e.preventDefault();let f=new FormData(e.target);
+ data.questions.push({topic:f.get("topic"),q:f.get("q"),opts:[0,1,2,3].map(i=>f.get("o"+i)),correct:Number(f.get("correct")),explain:f.get("explain")});
+ save();render();
+}
+function resultsPage(){
+ return <h1 class="page-title">Valutazioni e risultati</h1><p class="intro">Riepilogo delle verifiche registrate nel browser.</p><div class="panel"><h3>Simulazioni d'esame</h3>${data.exams.length?<div class="table-wrap"><table><tr><th>Data</th><th>Discente demo</th><th>Esito</th></tr>${data.exams.map(x=><tr><td>${x.date}</td><td>${esc(x.user)}</td><td>${x.score}/${x.total}</td></tr>).join("")}</table></div>:'<div class="empty">Nessuna verifica registrata.</div>'}</div>;
+}
+function settingsPage(){
+ return <h1 class="page-title">Impostazioni demo</h1><p class="intro">Strumenti per gestire i dati locali di prova.</p><div class="panel"><h3>Backup e ripristino</h3><p class="sub">Esporta una copia dei dati presenti nel browser.</p><div class="actions"><button class="btn teal" onclick="backup()">Esporta backup JSON</button><button class="btn outline" onclick="resetDemo()">Ripristina dati demo</button></div><div class="notice">Non inserire dati personali o sanitari reali. Questa versione non ha autenticazione reale, database condiviso né autorizzazioni lato server.</div></div>;
+}
+function backup(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="backup-anpas-demo.json";a.click();URL.revokeObjectURL(a.href);
+}
+function resetDemo(){
+ if(confirm("Ripristinare i dati dimostrativi? I dati locali saranno sovrascritti.")){
+  data=JSON.parse(JSON.stringify(initial));save();test=null;page="dashboard";render();
+ }
+}
+render();
+</script>
+</body>
+</html>
